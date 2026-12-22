@@ -2687,6 +2687,71 @@ exports.test_data = {
             '    }',
             '}'
           ]
+        },
+        {
+          comment: "Issue #1702 - async functions in a declaration with several variables",
+          unchanged: [
+            'var',
+            '    a = async function() {},',
+            '    b = async function() {};'
+          ]
+        },
+        {
+          unchanged: [
+            'const',
+            '    a = async () => {},',
+            '    b = async () => {};'
+          ]
+        },
+        {
+          unchanged: [
+            'const a = async () => {},',
+            '    b = async function() {},',
+            '    c = async x => x,',
+            '    d = 1,',
+            '    e = function() {};',
+            'foo();'
+          ]
+        },
+        {
+          unchanged: [
+            'const a = async () => {',
+            '        await foo();',
+            '    },',
+            '    b = async function() {',
+            '        let c = async () => 1,',
+            '            d = await bar();',
+            '        return d;',
+            '    },',
+            '    e = 1;',
+            'foo();'
+          ]
+        },
+        {
+          comment: "Issue #1702 - async function inside a ternary",
+          unchanged: [
+            'const a = b ? async () => 1 : 2,',
+            '    c = 3;',
+            'foo();'
+          ]
+        },
+        {
+          comment: "Issue #1702 - async as a variable name",
+          unchanged: [
+            'var a = async,',
+            '    async = options.async,',
+            '    b = 1,',
+            '    c = 2;',
+            'foo();'
+          ]
+        },
+        {
+          comment: "Issue #1702 - declaration in a for loop stays on one line",
+          unchanged: [
+            'for (let a = async () => {}, b = 1; b; b++) {',
+            '    foo();',
+            '}'
+          ]
         }
       ]
     }, {

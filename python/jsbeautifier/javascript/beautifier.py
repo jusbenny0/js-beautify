@@ -486,10 +486,16 @@ class Beautifier:
             and current_token.type == TOKEN.WORD
         )
         start = start or reserved_word(self._flags.last_token, "do")
+        # Issue #1702: `async` in a declaration belongs to the assigned value.
+        # A nested statement would swallow the comma after it.
         start = start or (
             not (
                 self._flags.parent.mode == MODE.ObjectLiteral
                 and self._flags.mode == MODE.Statement
+            )
+            and not (
+                self._flags.declaration_statement
+                and reserved_word(self._flags.last_token, "async")
             )
             and reserved_array(self._flags.last_token, self._newline_restricted_tokens)
             and not current_token.newlines
